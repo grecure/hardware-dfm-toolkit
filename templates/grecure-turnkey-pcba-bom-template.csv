@@ -1,0 +1,8 @@
+Item,Designator,Qty_Per_Board,Manufacturer,MPN,Package_Footprint,Description_Value,Populate_Status,Approved_Alternate_MPN,Sourcing_Rule
+1,"U1",1,"STMicroelectronics","STM32G474RET6","LQFP-64_10x10mm_P0.5mm","MCU ARM Cortex-M4 170MHz 512KB Flash","Mounted","NONE — Exact MPN Only","Franchised Tier-1 Only (DigiKey/Mouser/Arrow)"
+2,"U2",1,"Texas Instruments","TPS54331DR","SOIC-8_3.9x4.9mm_P1.27mm","Buck Converter 3A 3.5V-28V Input","Mounted","TPS54331DDA (Requires thermal pad check)","Franchised Tier-1 Only"
+3,"C1,C2,C5,C8,C12",5,"Murata","GRM155R71C104KA88D","0402_1005Metric","MLCC 100nF 16V X7R ±10%","Mounted","Samsung CL05B104KO5NNNC; Yageo CC0402KRX7R7BB104","Franchised / Turnkey House Stock"
+4,"R1,R2,R7",3,"Yageo","RC0402FR-0710KL","0402_1005Metric","Thick Film Resistor 10kΩ 1% 1/16W","Mounted","Vishay CRCW040210K0FKED; Panasonic ERJ-2RKF1002X","Franchised / Turnkey House Stock"
+5,"Y1",1,"NDK","NX3225GA-8.000M-STD-CRG-1","Crystal_SMD_3225-4Pin_3.2x2.5mm","Crystal 8.0000MHz ±15ppm 8pF","Mounted","Abracon ABM8G-8.000MHZ-18-D2Y-T","Franchised Tier-1 Only"
+6,"J1",1,"Wurth Elektronik","61400416021","USB_C_Receptacle_16P_MidMount","USB 2.0 Type-C Receptacle Horizontal","Mounted","NONE — Mechanical Enclosure Cutout Locked","Franchised Tier-1 Only"
+7,"J_SWD1",0,"Samtec","FTSH-105-01-L-DV-K","PinHeader_2x05_P1.27mm_SMD","10-Pin Cortex Debug Header (EVT Only)","DNP (Do Not Populate)","N/A","Do Not Procure / Leave Pads Open"
