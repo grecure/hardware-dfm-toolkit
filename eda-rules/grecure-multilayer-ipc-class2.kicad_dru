@@ -1,0 +1,53 @@
+(version 1)
+
+# ==============================================================================
+# Grecure Direct Manufacturing — KiCad 7 / 8 / 9 Custom Design Rules (.kicad_dru)
+# Profile: 1–12 Layer Standard Production Baseline (1 oz / 35 um Outer Copper)
+# Governance: IPC-A-610 Class 2/3 & IPC-6012 | https://grecure.com/hardware/pcb-pcba
+# Usage: Copy into your KiCad project folder as <project_name>.kicad_dru
+# Note: KiCad evaluates custom rules from bottom to top (most specific last).
+# ==============================================================================
+
+# 1. Global Copper Trace Width & Copper-to-Copper Clearance Baseline (4 / 4 mil)
+(rule "Grecure Baseline 1oz Trace and Clearance (0.10mm / 4mil)"
+  (constraint track_width (min 0.10mm) (opt 0.20mm))
+  (constraint clearance (min 0.10mm))
+)
+
+# 2. Mechanical Through-Hole Via Geometry (0.20mm Drill / 0.45mm Pad -> 0.125mm Ring)
+(rule "Grecure Standard Mechanical Via & Annular Ring"
+  (condition "A.Type == 'Via'")
+  (constraint hole_size (min 0.20mm) (max 0.65mm))
+  (constraint via_diameter (min 0.45mm))
+  (constraint annular_width (min 0.125mm))
+)
+
+# 3. Plated Through-Hole (PTH) Component Pads Annular Ring
+(rule "Grecure PTH Component Pad Annular Ring"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint hole_size (min 0.25mm))
+  (constraint annular_width (min 0.15mm))
+)
+
+# 4. Drill-to-Drill Spacing (Same-Net & Different-Net Mechanical Stability)
+(rule "Grecure Minimum Hole-to-Hole Drill Wall"
+  (constraint hole_to_hole (min 0.25mm))
+)
+
+# 5. Drill Hole to Unconnected Inner/Outer Copper Clearance
+(rule "Grecure Drill Hole to Copper Clearance"
+  (constraint hole_clearance (min 0.25mm))
+)
+
+# 6. Copper to Board Perimeter Outline (Edge.Cuts) Routing Safety
+# Note: Increase to 0.45mm along V-Score lines to prevent copper burr exposure.
+(rule "Grecure Copper to Board Edge Clearance"
+  (condition "A.Type == 'Track' || A.Type == 'Pad' || A.Type == 'Zone'")
+  (constraint edge_clearance (min 0.30mm))
+)
+
+# 7. Silkscreen Legend to Exposed Solder Mask Pad Clearance (Prevents SMT Solder Bridging)
+(rule "Grecure Silkscreen to Exposed Pad Clearance"
+  (condition "A.Type == 'Pad'")
+  (constraint silk_clearance (min 0.15mm))
+)
