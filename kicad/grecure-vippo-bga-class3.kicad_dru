@@ -1,0 +1,49 @@
+(version 1)
+
+# Grecure Open Hardware DFM Toolkit — KiCad 7/8/9 Custom Design Rules (.kicad_dru)
+# Profile: 4-to-12 Layer High-Reliability Industrial PCBA (IPC-6012 Class 3 + Fine-Pitch BGA VIPPO)
+# NOTE: KiCad evaluates rules BOTTOM-TO-TOP (specific area overrides MUST sit below baseline defaults).
+# License: MIT | Source: https://github.com/grecure/hardware-dfm-toolkit
+
+# 1. Baseline Copper-to-Edge & General Signal Trace/Space Defaults (Evaluated last as fallback)
+(rule "Baseline_Copper_To_Edge_Clearance"
+  (constraint edge_clearance (min 0.35mm)))
+
+(rule "Standard_Signal_Track_And_Clearance"
+  (constraint track_width (min 0.127mm))
+  (constraint clearance (min 0.127mm)))
+
+# 2. Mechanical Drill Wall-Blowout Prevention (Edge-to-edge spacing between drilled holes)
+(rule "Min_Mechanical_Drill_Hole_To_Hole"
+  (constraint hole_to_hole (min 0.25mm)))
+
+# 3. IPC-6012 Class 3 Unbroken Annular Ring (>= 0.050 mm finished; >= 0.125 mm fab pad-to-drill margin)
+(rule "IPC6012_Class3_Via_Annular_Ring"
+  (constraint annular_width (min 0.125mm))
+  (condition "A.Type == 'Via'"))
+
+(rule "IPC6012_Class3_PTH_Annular_Ring"
+  (constraint annular_width (min 0.150mm))
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'"))
+
+# 4. Fine-Pitch BGA (<= 0.50 mm pitch) Region Override (Must sit BELOW Standard_Signal_Track_And_Clearance)
+# Draw a Rule Area named 'BGA_FINE_PITCH' around <= 0.50 mm pitch BGAs to unlock 0.090 mm (3.5 mil) routing.
+(rule "FinePitch_BGA_Region_Track_Clearance"
+  (constraint track_width (min 0.090mm))
+  (constraint clearance (min 0.090mm))
+  (condition "A.intersectsArea('BGA_FINE_PITCH')"))
+
+# 5. SMT Conveyor & Depaneling Rail Keepout (3.0 mm pad-to-edge warning unless 5.0 mm breakaway rails exist)
+# Draw Rule Area 'HAS_5MM_BREAKAWAY_RAILS' to silence once panelized; excludes intentional card-edge fingers.
+(rule "SMT_Board_Edge_Pad_Keepout_Warning"
+  (constraint edge_clearance (min 3.0mm))
+  (condition "A.Type == 'Pad' && A.Pad_Type != 'Edge connector' && !A.intersectsArea('HAS_5MM_BREAKAWAY_RAILS')")
+  (severity warning))
+
+# 6. Same-Net & Cross-Net Unplugged Via-in-Pad Solder-Wicking Guardrail
+# Uses physical_clearance (net-independent) so same-net vias touching SMD pads flag a DFM warning
+# unless placed inside a 'VIPPO_IPC4761_VII' Rule Area (where fab notes mandate resin-plugged & capped vias).
+(rule "Prevent_Unplugged_Via_On_SMD_Pad"
+  (constraint physical_clearance (min 0.15mm))
+  (condition "A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Type == 'SMD' && !A.intersectsArea('VIPPO_IPC4761_VII')")
+  (severity warning))
